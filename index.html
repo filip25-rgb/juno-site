@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno for Windows</title>
+<meta name="description" content="Download Juno for Windows. Free installers for Juno and the Juno Tauri preview.">
+<style>
+  :root { color-scheme: dark; --bg:#0d1210; --card:rgba(255,255,255,0.06); --line:rgba(255,255,255,0.12); --text:#eef3ee; --muted:#9fb0a4; --accent:#7cc45a; --accent-text:#0c1608; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color:var(--text);
+    background: radial-gradient(900px 500px at 15% -10%, rgba(124,196,90,0.22), transparent 60%), radial-gradient(700px 500px at 100% 10%, rgba(120,180,255,0.14), transparent 55%), var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 48px; }
+  .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:13px; color:var(--muted); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(124,196,90,0.8); }
+  h1 { margin:20px 0 10px; font-size: clamp(30px, 5vw, 44px); letter-spacing:-0.02em; font-weight:650; }
+  .lead { margin:0 0 28px; color:var(--muted); font-size:17px; line-height:1.55; max-width:58ch; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); margin-bottom:16px; }
+  .label { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+  .version { font-size:34px; font-weight:650; margin:6px 0 16px; }
+  .card p { margin:0 0 10px; color:var(--muted); font-size:14px; line-height:1.55; }
+  .card p:last-child { margin-bottom:0; }
+  .button { display:inline-block; padding:12px 18px; border-radius:999px; background:var(--accent); color:var(--accent-text); text-decoration:none; font-weight:650; }
+  .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+  .button:hover { filter:brightness(1.06); }
+  .button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .meta { color:var(--muted); font-size:13px; margin:12px 0 0; word-break:break-word; }
+  a { color:#cfe8d4; }
+  .meta a { text-decoration:none; }
+  .meta a:hover { text-decoration:underline; }
+  h2 { font-size:16px; margin:0 0 8px; font-weight:600; }
+  h2.files-group { margin-top:22px; }
+  ul { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px; }
+  li { display:flex; justify-content:space-between; gap:14px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,0.03); font-size:14px; }
+  li a { color:var(--text); text-decoration:none; word-break:break-all; }
+  li a:hover { text-decoration:underline; }
+  li span { color:var(--muted); white-space:nowrap; }
+  code { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size:13px; color:#cfe8d4; }
+  footer { margin-top:24px; color:var(--muted); font-size:13px; line-height:1.6; }
+  footer p { margin:0; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge"><span class="dot"></span>Juno for Windows</span>
+  <h1>Juno for Windows</h1>
+  <p class="lead">Two Windows apps. Download the installer you want and run it. No account is needed.</p>
+  <section class="card">
+    <div class="label">Electron · Stable · Recommended</div>
+    <div class="version">Juno 1.1.5</div>
+    <p>The stable Windows app.</p>
+    <a class="button" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">Download Juno 1.1.5 for Windows</a>
+    <p class="meta"><code>Juno-Setup-1.1.5.exe</code> · 291 MB (291,184,685 bytes) · feed <a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/latest.yml"><code>latest.yml</code></a> · <a href="https://github.com/filip25-rgb/juno-releases/releases/tag/electron-latest">release page</a></p>
+  </section>
+  <section class="card">
+    <div class="label">Tauri · Preview</div>
+    <div class="version">Juno Tauri 0.1.4</div>
+    <p>A preview build with a Rust backend. It has not been run on Windows yet.</p>
+    <a class="button secondary" href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.4.exe">Download Juno Tauri 0.1.4 for Windows</a>
+    <p class="meta"><code>Juno-Tauri-Setup-0.1.4.exe</code> · 134 MB (134,802,210 bytes) · feed <a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/latest.yml"><code>latest.yml</code></a> · <a href="https://github.com/filip25-rgb/juno-releases/releases/tag/tauri-preview">release page</a></p>
+  </section>
+  <section class="card">
+    <h2>Before you install</h2>
+    <p>Both installers are unsigned. Windows SmartScreen will show a warning on first run. If you trust the download, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    <p>Versions 1.1.4 and older still look at the old update site, which is offline. To move to 1.1.5, download and run the installer on this page.</p>
+  </section>
+  <section class="card">
+    <h2>Update files</h2>
+    <p>These files live in GitHub Releases. The apps read the feed files when they check for updates.</p>
+    <h2>Juno (Electron) · feed <code>electron-latest</code></h2>
+    <ul>
+      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">Juno-Setup-1.1.5.exe</a><span>291.2 MB</span></li>
+      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe.blockmap">Juno-Setup-1.1.5.exe.blockmap</a><span>325 KB</span></li>
+      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/latest.yml">latest.yml</a><span>337 B</span></li>
+    </ul>
+    <h2 class="files-group">Juno Tauri (preview) · feed <code>tauri-preview</code></h2>
+    <ul>
+      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.4.exe">Juno-Tauri-Setup-0.1.4.exe</a><span>134.8 MB</span></li>
+      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/latest.yml">latest.yml</a><span>515 B</span></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2>How updates work</h2>
+    <p>Juno 1.1.5 checks its feed on GitHub after it starts and every 4 hours while <strong>Check for updates automatically</strong> is on in Settings → Updates. You can also press <strong>Check now</strong> there at any time. When a newer version is out, Juno downloads it, checks it, and installs it when you press <strong>Restart and install</strong>.</p>
+    <p>Juno Tauri 0.1.4 (preview) reads its own separate feed. The two apps update on their own and never change each other's files.</p>
+  </section>
+  <footer>
+    <p>Files: <a href="https://github.com/filip25-rgb/juno-releases">filip25-rgb/juno-releases</a> · Page: <a href="https://github.com/filip25-rgb/juno-site">filip25-rgb/juno-site</a> · Built from the live feeds on 2026-12-20. Juno's source code is private.</p>
+  </footer>
+</main>
+</body>
+</html>
