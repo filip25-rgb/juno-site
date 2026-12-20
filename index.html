@@ -1,190 +1,610 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juno for Windows</title>
-<meta name="description" content="Download Juno for Windows. Free installers for Juno and the Juno Tauri preview.">
-<style>
-  :root { color-scheme: dark; --bg:#0d1210; --card:rgba(255,255,255,0.06); --line:rgba(255,255,255,0.12); --text:#eef3ee; --muted:#9fb0a4; --accent:#7cc45a; --accent-text:#0c1608; }
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color:var(--text);
-    background: radial-gradient(900px 500px at 15% -10%, rgba(124,196,90,0.22), transparent 60%), radial-gradient(700px 500px at 100% 10%, rgba(120,180,255,0.14), transparent 55%), var(--bg); }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 22px 48px; }
-  .badge { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:13px; color:var(--muted); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-  .dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(124,196,90,0.8); }
-  h1 { margin:20px 0 10px; font-size: clamp(30px, 5vw, 44px); letter-spacing:-0.02em; font-weight:650; }
-  .lead { margin:0 0 28px; color:var(--muted); font-size:17px; line-height:1.55; max-width:58ch; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); margin-bottom:16px; }
-  .label { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
-  .version { font-size:34px; font-weight:650; margin:6px 0 16px; }
-  .card p { margin:0 0 10px; color:var(--muted); font-size:14px; line-height:1.55; }
-  .card p:last-child { margin-bottom:0; }
-  .button { display:inline-block; padding:12px 18px; border-radius:999px; background:var(--accent); color:var(--accent-text); text-decoration:none; font-weight:650; }
-  .button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
-  .button:hover { filter:brightness(1.06); }
-  .button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  .meta { color:var(--muted); font-size:13px; margin:12px 0 0; word-break:break-word; }
-  a { color:#cfe8d4; }
-  .meta a { text-decoration:none; }
-  .meta a:hover { text-decoration:underline; }
-  h2 { font-size:16px; margin:0 0 8px; font-weight:600; }
-  h2.files-group { margin-top:22px; }
-  .versions-title { margin:18px 0 0; font-size:13px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
-  .versions { margin-top:8px; }
-  .versions li { flex-wrap:wrap; }
-  .versions li span { white-space:normal; text-align:right; }
-  .release { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
-  .release:first-of-type { margin-top:0; padding-top:0; border-top:0; }
-  .release-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
-  .release h3 { margin:0; font-size:15px; font-weight:650; }
-  .when { color:var(--muted); font-size:13px; }
-  .notes { display:block; list-style:disc; padding-left:20px; margin:0; }
-  .notes li { display:list-item; border:0; border-radius:0; background:none; padding:0; margin:4px 0; color:var(--muted); font-size:14px; line-height:1.5; }
-  ul { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px; }
-  li { display:flex; justify-content:space-between; gap:14px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,0.03); font-size:14px; }
-  li a { color:var(--text); text-decoration:none; word-break:break-all; }
-  li a:hover { text-decoration:underline; }
-  li span { color:var(--muted); white-space:nowrap; }
-  code { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size:13px; color:#cfe8d4; }
-  footer { margin-top:24px; color:var(--muted); font-size:13px; line-height:1.6; }
-  footer p { margin:0; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juno — AI assistant for Windows</title>
+  <meta name="description" content="Juno is an AI assistant in a glass bar at the top of your screen. Free for Windows 10 and 11. Press Ctrl+Shift+Space to ask, search the web, or open an app.">
+  <meta name="theme-color" content="#070a10">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main>
-  <span class="badge"><span class="dot"></span>Juno for Windows</span>
-  <h1>Juno for Windows</h1>
-  <p class="lead">Two Windows apps. Download the installer you want and run it. No account is needed.</p>
-  <section class="card">
-    <div class="label">Electron · Stable · Recommended</div>
-    <div class="version">Juno 1.1.5</div>
-    <p>The stable Windows app.</p>
-    <a class="button" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">Download Juno 1.1.5 for Windows</a>
-    <p class="meta"><code>Juno-Setup-1.1.5.exe</code> · 291 MB (291,184,685 bytes) · feed <a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/latest.yml"><code>latest.yml</code></a> · <a href="https://github.com/filip25-rgb/juno-releases/releases/tag/electron-latest">release page</a></p>
-  </section>
-  <section class="card">
-    <div class="label">Tauri · Preview</div>
-    <div class="version">Juno Tauri 0.1.4</div>
-    <p>A preview build with a Rust backend. It has not been run on Windows yet.</p>
-    <a class="button secondary" href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.4.exe">Download Juno Tauri 0.1.4 for Windows</a>
-    <p class="meta"><code>Juno-Tauri-Setup-0.1.4.exe</code> · 134 MB (134,802,210 bytes) · feed <a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/latest.yml"><code>latest.yml</code></a> · <a href="https://github.com/filip25-rgb/juno-releases/releases/tag/tauri-preview">release page</a></p>
-  </section>
-  <section class="card">
-    <h2>Previous versions</h2>
-    <p>The newest version is the only one that fully works. Older versions still work, but they may have some bugs.</p>
-    <h3 class="versions-title">Juno (Electron)</h3>
-    <ul class="versions">
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.4.exe">Download Juno 1.1.4</a><span>20 December 2026 · 291 MB (291,181,971 bytes)</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.3.exe">Download Juno 1.1.3</a><span>19 December 2026 · 291 MB (291,169,015 bytes)</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.2.exe">Download Juno 1.1.2</a><span>19 December 2026 · 291 MB (291,160,416 bytes)</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.1.exe">Download Juno 1.1.1</a><span>19 December 2026 · 291 MB (291,150,745 bytes)</span></li>
-    </ul>
-    <h3 class="versions-title">Juno Tauri (preview)</h3>
-    <ul class="versions">
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.3.exe">Download Juno Tauri 0.1.3</a><span>20 December 2026 · 134 MB (134,771,013 bytes)</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.2.exe">Download Juno Tauri 0.1.2</a><span>19 December 2026 · 134 MB (134,776,067 bytes)</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.1.exe">Download Juno Tauri 0.1.1</a><span>19 December 2026 · 134 MB (134,763,249 bytes)</span></li>
-    </ul>
-  </section>
-  <section class="card">
-    <h2>What's new</h2>
-    <article class="release">
-      <div class="release-head"><h3>Juno 1.1.5</h3><span class="when">20 December 2026</span></div>
-      <ul class="notes">
-        <li>Auto-hide timings can now be set from 5 seconds to 15 minutes.</li>
-        <li>The History button now works from every screen.</li>
-        <li>The whole app now sits docked to the top edge and slides in and out.</li>
-        <li>Updates now come from GitHub Releases.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno Tauri 0.1.4</h3><span class="when">20 December 2026</span></div>
-      <ul class="notes">
-        <li>Auto-hide timings can now be set from 5 seconds to 15 minutes.</li>
-        <li>The History button now works from every screen.</li>
-        <li>The whole app now sits docked to the top edge and slides in and out.</li>
-        <li>Updates now come from GitHub Releases.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno 1.1.4</h3><span class="when">20 December 2026</span></div>
-      <ul class="notes">
-        <li>Added a window opacity setting, from 60% to 100%, with a fully solid option.</li>
-        <li>Both Juno apps now share saved API keys on the same PC.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno Tauri 0.1.3</h3><span class="when">20 December 2026</span></div>
-      <ul class="notes">
-        <li>Added a window opacity setting, from 60% to 100%, with a fully solid option.</li>
-        <li>Shared saved API keys with the Juno app on the same PC.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno 1.1.3</h3><span class="when">19 December 2026</span></div>
-      <ul class="notes">
-        <li>Auto-hide timings can now be changed in Settings.</li>
-        <li>Moving between the full window, the bar, and the tray is now smooth.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno Tauri 0.1.2</h3><span class="when">19 December 2026</span></div>
-      <ul class="notes">
-        <li>Auto-hide timings can now be changed in Settings.</li>
-        <li>Moving between the full window, the bar, and the tray is now smooth in the Tauri preview.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno 1.1.2</h3><span class="when">19 December 2026</span></div>
-      <ul class="notes">
-        <li>The model picker now lists every free OpenRouter model and filters as you type.</li>
-        <li>OpenRouter rate limits on one free model now try other free models first.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno Tauri 0.1.1</h3><span class="when">19 December 2026</span></div>
-      <ul class="notes">
-        <li>First Juno Tauri preview build, with a Rust backend and the same chat, voice, and tools as Juno.</li>
-        <li>Includes the model picker and OpenRouter rate-limit fixes from Juno 1.1.2.</li>
-      </ul>
-    </article>
-    <article class="release">
-      <div class="release-head"><h3>Juno 1.1.1</h3><span class="when">19 December 2026</span></div>
-      <ul class="notes">
-        <li>In-app updates now work from start to finish.</li>
-        <li>Added automatic update checks and an option to install updates automatically.</li>
-      </ul>
-    </article>
-  </section>
-  <section class="card">
-    <h2>Before you install</h2>
-    <p>Both installers are unsigned. Windows SmartScreen will show a warning on first run. If you trust the download, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
-    <p>Juno 1.1.4 and older, and Juno Tauri 0.1.3 and older, still look at the old update site, which is offline. To move to 1.1.5 or 0.1.4, download and run the installer on this page.</p>
-  </section>
-  <section class="card">
-    <h2>Update files</h2>
-    <p>These files live in GitHub Releases. The apps read the feed files when they check for updates.</p>
-    <h2>Juno (Electron) · feed <code>electron-latest</code></h2>
-    <ul>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">Juno-Setup-1.1.5.exe</a><span>291.2 MB</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe.blockmap">Juno-Setup-1.1.5.exe.blockmap</a><span>325 KB</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/latest.yml">latest.yml</a><span>337 B</span></li>
-    </ul>
-    <h2 class="files-group">Juno Tauri (preview) · feed <code>tauri-preview</code></h2>
-    <ul>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.4.exe">Juno-Tauri-Setup-0.1.4.exe</a><span>134.8 MB</span></li>
-      <li><a href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/latest.yml">latest.yml</a><span>515 B</span></li>
-    </ul>
-  </section>
-  <section class="card">
-    <h2>How updates work</h2>
-    <p>Juno 1.1.5 checks its feed on GitHub after it starts and every 4 hours while <strong>Check for updates automatically</strong> is on in Settings → Updates. You can also press <strong>Check now</strong> there at any time. When a newer version is out, Juno downloads it, checks it, and installs it when you press <strong>Restart and install</strong>.</p>
-    <p>Juno Tauri 0.1.4 (preview) reads its own separate feed. The two apps update on their own and never change each other's files.</p>
-  </section>
-  <footer>
-    <p>Files: <a href="https://github.com/filip25-rgb/juno-releases">filip25-rgb/juno-releases</a> · Page: <a href="https://github.com/filip25-rgb/juno-site">filip25-rgb/juno-site</a> · Built from the live feeds on 2026-12-20. Juno's source code is private.</p>
-  </footer>
-</main>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Juno, back to top">
+        <img src="assets/icon-128.png" width="34" height="34" alt="">
+        <span>Juno</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#answers">Answers</a>
+        <a href="#tools">Tools</a>
+        <a href="#providers">Providers</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="nav-download" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download 1.1.5
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Juno for Windows <span class="eyebrow-sep" aria-hidden="true"></span> v1.1.5</p>
+          <h1 id="hero-title">Good afternoon.</h1>
+          <p class="hero-lede">Juno is an AI assistant in a glass bar at the top of your screen. Press <span class="nowrap"><kbd>Ctrl</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Shift</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Space</kbd></span> to open it. Ask a question, search the web, or open an app.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download Juno 1.1.5
+            </a>
+            <a class="btn btn-quiet" href="#download">Compare both builds
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+          </div>
+          <p class="hero-meta">Free · v1.1.5 · 291 MB · Windows 10 &amp; 11 · <a href="#before-you-install">Unsigned installers: what to expect</a></p>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-shot-wrap">
+            <div class="shot shot-hero">
+              <img src="assets/img/juno-home.webp" width="1800" height="1407" fetchpriority="high" decoding="async" alt="Juno's home screen: a dark glass panel with the serif greeting “Good afternoon.”, an “Ask Juno anything…” box, and four suggestion chips.">
+            </div>
+            <div class="hero-keychip" aria-hidden="true">
+              <span class="keychip-label">Open with</span>
+              <kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Space</kbd>
+            </div>
+          </div>
+          <figcaption>Actual Juno interface in the built-in preview. Demo data shown.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section shortcuts" id="shortcuts" aria-labelledby="shortcuts-title">
+      <div class="wrap split">
+        <div class="split-copy">
+          <p class="kicker">Shortcuts</p>
+          <h2 id="shortcuts-title">Three keys. <em>The whole interface.</em></h2>
+          <p class="lead">Juno stays out of the way until you call it. These shortcuts work from anywhere in Windows while Juno is running.</p>
+          <figure class="bar-figure">
+            <div class="bar-frame">
+              <img src="assets/img/juno-collapsed.webp" width="1200" height="253" loading="lazy" decoding="async" alt="Juno's collapsed bar: a slim glass strip at the top of the screen with the orb, the prompt “Ask Juno anything…”, a provider pill, and Ctrl Shift Space keycaps.">
+            </div>
+            <figcaption>Folded down, Juno is a slim glass bar at the top of the screen.</figcaption>
+          </figure>
+        </div>
+
+        <ol class="shortcut-list">
+          <li class="shortcut">
+            <div class="shortcut-top">
+              <span class="shortcut-num" aria-hidden="true">01</span>
+              <div class="keys keys-lg" aria-label="Control plus Shift plus Space"><kbd>Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd>Space</kbd></div>
+            </div>
+            <h3>Open or close the bar.</h3>
+            <p>Press it anywhere in Windows and the glass bar drops down at the top of your screen. Press <kbd>Esc</kbd> and it folds back down, still running in the background.</p>
+          </li>
+          <li class="shortcut">
+            <div class="shortcut-top">
+              <span class="shortcut-num" aria-hidden="true">02</span>
+              <div class="keys keys-lg" aria-label="Control plus Shift plus J"><kbd>Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd>J</kbd></div>
+            </div>
+            <h3>Talk to Juno.</h3>
+            <p>Ask by voice instead of typing. Juno can run whisper.cpp on your PC with no key and no internet, or send the recording to Groq or Gemini when you add a key.</p>
+          </li>
+          <li class="shortcut">
+            <div class="shortcut-top">
+              <span class="shortcut-num" aria-hidden="true">03</span>
+              <div class="keys keys-lg" aria-label="Control plus Shift plus D"><kbd>Ctrl</kbd><span class="plus" aria-hidden="true">+</span><kbd>Shift</kbd><span class="plus" aria-hidden="true">+</span><kbd>D</kbd></div>
+            </div>
+            <h3>Dictate into any app.</h3>
+            <p>Press it, speak, then press it again. Juno types what you say into the app that has focus. It stops by itself at 60 seconds. On-device mode uses a bundled whisper.cpp model, so it needs no key and no internet.</p>
+          </li>
+        </ol>
+
+        <div class="also-keys">
+          <span class="also-label">Also</span>
+          <span><kbd>Enter</kbd> send</span>
+          <span><kbd>Shift</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Enter</kbd> new line</span>
+          <span><kbd>Esc</kbd> collapse or close a menu</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section answers" id="answers" aria-labelledby="answers-title">
+      <div class="wrap feature feature-answers">
+        <div class="feature-copy">
+          <p class="kicker">Answers</p>
+          <h2 id="answers-title">It shows where the answer came from.</h2>
+          <p class="lead">Ask in the bar and the answer streams in. Tool steps appear as they run. When Juno reads the web, source cards show the site and page title so you can check the work.</p>
+          <ul class="check-list">
+            <li><strong>Streamed answers.</strong> Words appear while the model is still writing.</li>
+            <li><strong>Visible tool steps.</strong> Web search, Read page, Weather, Timer, and more.</li>
+            <li><strong>Source cards.</strong> Open any card to read the page in your browser.</li>
+            <li><strong>Read aloud.</strong> Uses the Windows voices installed on your PC.</li>
+          </ul>
+        </div>
+        <figure class="feature-figure">
+          <div class="shot">
+            <img src="assets/img/juno-chat.webp" width="1500" height="1173" loading="lazy" decoding="async" alt="A Juno answer with Web search and Read page tool steps, three linked stories, and four source cards for TechCrunch, Reuters, Ars Technica, and The Verge.">
+          </div>
+          <figcaption>An answer with two tool steps and four source cards, captured from the built-in preview. Demo data shown.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section tools" id="tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Tools</p>
+            <h2 id="tools-title">Ten tools, one bar.</h2>
+          </div>
+          <p class="section-note">These are built in and ready without setup. Web search is separate from the AI model: it works keyless with DuckDuckGo, or with Brave, Tavily, or your own SearXNG instance.</p>
+        </div>
+
+        <ol class="tool-index">
+          <li>
+            <span class="tool-num" aria-hidden="true">01</span>
+            <div><h3>Web search</h3><p>Searches the live web and returns cited results.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">02</span>
+            <div><h3>Read page</h3><p>Opens a link and pulls out the readable text.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">03</span>
+            <div><h3>Weather</h3><p>Current conditions and a 3-day forecast. No key needed.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">04</span>
+            <div><h3>Open apps</h3><p>Launches apps from the Windows Start menu.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">05</span>
+            <div><h3>Open websites</h3><p>Opens links in your default browser.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">06</span>
+            <div><h3>Timers</h3><p>Countdown alerts with a spoken notice when time is up.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">07</span>
+            <div><h3>Notes</h3><p>Saves and searches short notes on this PC.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">08</span>
+            <div><h3>Calculator</h3><p>Solves math expressions accurately.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">09</span>
+            <div><h3>Time &amp; date</h3><p>Local time or any time zone.</p></div>
+          </li>
+          <li>
+            <span class="tool-num" aria-hidden="true">10</span>
+            <div><h3>System info</h3><p>Reads OS, CPU, memory, and uptime.</p></div>
+          </li>
+        </ol>
+
+        <div class="say-strip">
+          <span class="say-label">Try saying</span>
+          <span class="say-item">“open Spotify”</span>
+          <span class="say-item">“set a 5-minute timer for tea”</span>
+          <span class="say-item">“what’s the weather in Austin?”</span>
+          <span class="say-item">“take a note: call the plumber”</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section providers" id="providers" aria-labelledby="providers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Providers</p>
+            <h2 id="providers-title">Ten free providers. <em>Your own keys.</em></h2>
+          </div>
+          <p class="section-note">Juno is free to use. Add a key from the providers you already have. In Auto mode, Juno moves to the next connected provider when one hits a rate limit, quota, or error, and can spread requests across free allowances. Free limits are set by the providers and can change.</p>
+        </div>
+
+        <div class="provider-layout">
+          <div class="provider-panel">
+            <ol class="provider-list">
+              <li><span class="p-num" aria-hidden="true">01</span><span class="p-name">OpenRouter</span><span class="p-kind">Free models</span></li>
+              <li><span class="p-num" aria-hidden="true">02</span><span class="p-name">Google Gemini</span><span class="p-kind">Free tier</span></li>
+              <li><span class="p-num" aria-hidden="true">03</span><span class="p-name">Groq</span><span class="p-kind">Free tier</span></li>
+              <li><span class="p-num" aria-hidden="true">04</span><span class="p-name">NVIDIA NIM</span><span class="p-kind">Free developer endpoints</span></li>
+              <li><span class="p-num" aria-hidden="true">05</span><span class="p-name">Ollama</span><span class="p-kind">Runs locally · no key</span></li>
+              <li><span class="p-num" aria-hidden="true">06</span><span class="p-name">SambaNova Cloud</span><span class="p-kind">Free tier</span></li>
+              <li><span class="p-num" aria-hidden="true">07</span><span class="p-name">Cloudflare Workers AI</span><span class="p-kind">Free daily allowance</span></li>
+              <li><span class="p-num" aria-hidden="true">08</span><span class="p-name">Cohere</span><span class="p-kind">Trial key</span></li>
+              <li><span class="p-num" aria-hidden="true">09</span><span class="p-name">Z.ai (GLM)</span><span class="p-kind">Free models</span></li>
+              <li><span class="p-num" aria-hidden="true">10</span><span class="p-name">Requesty</span><span class="p-kind">Free plan</span></li>
+            </ol>
+            <div class="provider-custom">
+              <span class="p-plus" aria-hidden="true">+</span>
+              <div>
+                <h3>Custom endpoint</h3>
+                <p>Any OpenAI-compatible API: LM Studio, vLLM, a paid model, or your own router.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="provider-aside">
+            <figure class="shot-card">
+              <div class="shot">
+                <img src="assets/img/juno-providers.webp" width="1400" height="1095" loading="lazy" decoding="async" alt="Juno's provider menu with Auto-switch selected and OpenRouter, Google Gemini, and Groq connected.">
+              </div>
+              <figcaption>The provider menu with Auto-switch on. Demo data shown.</figcaption>
+            </figure>
+            <div class="privacy-note">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <div>
+                <strong>Keys stay on this PC.</strong>
+                <p>API keys are encrypted with Windows DPAPI.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="provider-footnote">Auto-switch only uses providers you connect. Spread mode rotates across connected free providers so each allowance gets used. Search keys are separate: web search works with no key through DuckDuckGo.</p>
+      </div>
+    </section>
+
+    <section class="section desktop" id="voice" aria-labelledby="voice-title">
+      <div class="wrap feature feature-voice">
+        <figure class="feature-figure">
+          <div class="shot">
+            <img src="assets/img/juno-voice.webp" width="1400" height="1095" loading="lazy" decoding="async" alt="Juno's Voice &amp; desktop settings, showing Read answers aloud, the speech-to-text engine choices, and the Ctrl Shift D dictation control.">
+          </div>
+          <figcaption>The real Voice &amp; desktop settings panel.</figcaption>
+        </figure>
+        <div class="feature-copy">
+          <p class="kicker">Voice &amp; desktop</p>
+          <h2 id="voice-title">Talk to it. <span class="nowrap">Dictate with it.</span> Then let it hide.</h2>
+          <p class="lead">Press <kbd>Ctrl</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Shift</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>J</kbd> to ask by voice. Juno can run whisper.cpp on your PC with a bundled base.en model, so it needs no key and no internet. With a Groq or Gemini key, it can use cloud transcription instead.</p>
+          <p class="lead">For dictation, press <kbd>Ctrl</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Shift</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>D</kbd> in any app, speak, then press it again. Juno types what you say into the app that has focus. It stops by itself at 60 seconds.</p>
+
+          <ul class="switch-list">
+            <li>
+              <span class="switch-dot" aria-hidden="true"></span>
+              <div><h3>Read answers aloud</h3><p>Uses the Windows voices installed on your PC. Timer alerts are read too.</p></div>
+            </li>
+            <li>
+              <span class="switch-dot" aria-hidden="true"></span>
+              <div><h3>Hide when not in use</h3><p>Folds to the top bar after a minute, then hides to the tray after another minute. Press Ctrl+Shift+Space or click the tray icon to bring it back.</p></div>
+            </li>
+            <li>
+              <span class="switch-dot" aria-hidden="true"></span>
+              <div><h3>Always on top</h3><p>Keeps the bar over other windows. Turn it off to use Juno like a normal window.</p></div>
+            </li>
+            <li>
+              <span class="switch-dot" aria-hidden="true"></span>
+              <div><h3>Start with Windows</h3><p>Opens as the slim top bar when you sign in.</p></div>
+            </li>
+            <li>
+              <span class="switch-dot" aria-hidden="true"></span>
+              <div><h3>Automatic updates</h3><p>Checks when Juno starts and every 4 hours. Automatic checks and automatic installs each have an on/off switch.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper" id="before-you-install" aria-labelledby="honesty-title">
+      <div class="wrap">
+        <div class="paper-head">
+          <div>
+            <p class="kicker kicker-dark">Before you install</p>
+            <h2 id="honesty-title">A few things worth knowing first.</h2>
+          </div>
+          <p class="paper-note">No surprises. Here is what Windows will show, what “free” means, and what happens to your keys.</p>
+        </div>
+
+        <div class="honest-grid">
+          <article class="honest-item honest-lead">
+            <span class="honest-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Windows will say “unknown publisher.”</h3>
+              <p>Neither Juno installer is signed yet. When you run <code>Juno-Setup-1.1.5.exe</code> or <code>Juno-Tauri-Setup-0.1.4.exe</code>, SmartScreen shows “Windows protected your PC” and lists an unknown publisher. To continue, click <strong>More info</strong>, then <strong>Run anyway</strong>. Only do this if you trust where you got the file.</p>
+            </div>
+          </article>
+          <article class="honest-item">
+            <span class="honest-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Free means free providers.</h3>
+              <p>Juno does not charge you. Each AI provider sets its own free limits and can change them. Connect more than one and Auto mode can move to the next when one runs out.</p>
+            </div>
+          </article>
+          <article class="honest-item">
+            <span class="honest-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Keys and chats stay on your PC.</h3>
+              <p>API keys are encrypted with Windows DPAPI. Chats and notes are saved in the app’s data folder. Juno sends requests only to the providers and search services you enable.</p>
+            </div>
+          </article>
+          <article class="honest-item">
+            <span class="honest-num" aria-hidden="true">04</span>
+            <div>
+              <h3>Juno Tauri is a preview.</h3>
+              <p>Juno Tauri 0.1.4 is the new build, written in Rust. It has been installed and run on Windows 10 and 11, and it works, but it is still an early preview. Its download is smaller than Juno 1.1.5: 134 MB instead of 291 MB. In first tests it used about 20 MB less memory than Electron Juno, which is only a little. It has no code signing, and no small delta updates: each update downloads the full installer. It installs as <strong>Juno Tauri</strong> in its own folder, so it sits beside Juno without touching it.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="paper-foot">Juno 1.1.5 (291 MB) and Juno Tauri 0.1.4 preview (134 MB) · Figures checked 20 December 2026</p>
+      </div>
+    </section>
+
+    <section class="section download" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="download-head">
+          <p class="kicker">Download</p>
+          <h2 id="download-title">Two builds. <em>Same Juno.</em></h2>
+          <p class="lead">Both are free and run on Windows 10 and 11, 64-bit. Most people should get Juno 1.1.5. Try Juno Tauri if you want the smaller download and do not mind a preview.</p>
+        </div>
+
+        <div class="version-grid">
+          <article class="version-card version-recommended" aria-labelledby="version-stable">
+            <span class="version-tag"><span class="tag-dot" aria-hidden="true"></span>Recommended · stable</span>
+            <p class="version-kind">Juno for Windows · Electron build</p>
+            <h3 id="version-stable">Juno <em>1.1.5</em></h3>
+            <p class="version-desc">The stable Windows app. It has the glass bar, ten tools, ten providers, voice, and dictation. This is the one most people should get.</p>
+            <div class="version-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.5.exe">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Download Juno 1.1.5
+              </a>
+            </div>
+            <dl class="spec-list">
+              <div><dt>Version</dt><dd>1.1.5</dd></div>
+              <div><dt>File</dt><dd>Juno-Setup-1.1.5.exe</dd></div>
+              <div><dt>Size</dt><dd>291 MB</dd></div>
+              <div><dt>System</dt><dd>Windows 10 &amp; 11 · 64-bit</dd></div>
+              <div><dt>Price</dt><dd>Free</dd></div>
+              <div><dt>Installer</dt><dd>Unsigned · <a href="#before-you-install">SmartScreen warning</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="version-card version-preview" aria-labelledby="version-tauri">
+            <span class="version-tag"><span class="tag-dot" aria-hidden="true"></span>Preview</span>
+            <p class="version-kind">Juno Tauri · new build in Rust</p>
+            <h3 id="version-tauri">Juno Tauri <em>0.1.4</em></h3>
+            <p class="version-desc">A smaller download with the same look and same features, in about 134 MB instead of 291 MB. It installs as Juno Tauri in its own folder, so it sits beside Juno without touching it.</p>
+            <div class="version-actions">
+              <a class="btn btn-quiet" href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.4.exe">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Download Tauri preview 0.1.4
+              </a>
+            </div>
+            <div class="version-note">
+              <strong>Read this before you try it.</strong>
+              <p>This preview has been installed and run on Windows 10 and 11, and it works. It is still early. In first tests it used about 20 MB less memory than the Electron build, which is only a little. The installer has no code signing, and updates are not small: each update downloads the full installer.</p>
+            </div>
+            <dl class="spec-list">
+              <div><dt>Version</dt><dd>0.1.4 preview</dd></div>
+              <div><dt>File</dt><dd>Juno-Tauri-Setup-0.1.4.exe</dd></div>
+              <div><dt>Size</dt><dd>134 MB</dd></div>
+              <div><dt>System</dt><dd>Windows 10 &amp; 11 · 64-bit</dd></div>
+              <div><dt>Installs as</dt><dd>Juno Tauri · own folder</dd></div>
+              <div><dt>Installer</dt><dd>Unsigned · <a href="#before-you-install">SmartScreen warning</a></dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <aside class="update-warning" aria-label="Updating from an older version">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <div>
+            <strong>Already have Juno installed?</strong>
+            <p>If you have Juno 1.1.4 or older (or Juno Tauri 0.1.3 or older) installed, the automatic update will not find the new version, because the old version looks at the dead update site. Download and run the new installer from this page once by hand. After that, updates work normally.</p>
+          </div>
+        </aside>
+
+        <p class="first-run"><span>First run</span> Open <strong>Settings</strong>, then <strong>AI models</strong>. Add one free provider key, then press <kbd>Ctrl</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Shift</kbd> <span class="plus" aria-hidden="true">+</span> <kbd>Space</kbd>.</p>
+      </div>
+    </section>
+
+    <section class="section previous" id="previous-versions" aria-labelledby="previous-title">
+      <div class="wrap">
+        <div class="previous-head">
+          <div>
+            <p class="kicker">Previous versions</p>
+            <h2 id="previous-title">Older builds, <em>if you need them.</em></h2>
+          </div>
+          <p class="previous-note">The newest version is the only one that fully works. Older versions still work, but they may have some bugs.</p>
+        </div>
+
+        <div class="previous-card">
+        <div class="previous-group">
+          <h3 class="previous-title">Juno · Electron</h3>
+          <ul class="previous-list">
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.4.exe" download>
+              <span>Download Juno-Setup-1.1.4.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v1.1.4</span>20 December 2026 · 291 MB</span>
+          </li>
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.3.exe" download>
+              <span>Download Juno-Setup-1.1.3.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v1.1.3</span>20 December 2026 · 291 MB</span>
+          </li>
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.2.exe" download>
+              <span>Download Juno-Setup-1.1.2.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v1.1.2</span>20 December 2026 · 291 MB</span>
+          </li>
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/electron-latest/Juno-Setup-1.1.1.exe" download>
+              <span>Download Juno-Setup-1.1.1.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v1.1.1</span>20 December 2026 · 291 MB</span>
+          </li>
+          </ul>
+        </div>
+        <div class="previous-group">
+          <h3 class="previous-title">Juno Tauri · preview</h3>
+          <ul class="previous-list">
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.3.exe" download>
+              <span>Download Juno-Tauri-Setup-0.1.3.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v0.1.3</span>20 December 2026 · 134 MB</span>
+          </li>
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.2.exe" download>
+              <span>Download Juno-Tauri-Setup-0.1.2.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v0.1.2</span>20 December 2026 · 134 MB</span>
+          </li>
+          <li class="previous-row">
+            <a class="previous-link" href="https://github.com/filip25-rgb/juno-releases/releases/download/tauri-preview/Juno-Tauri-Setup-0.1.1.exe" download>
+              <span>Download Juno-Tauri-Setup-0.1.1.exe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </a>
+            <span class="previous-meta"><span class="previous-version">v0.1.1</span>20 December 2026 · 134 MB</span>
+          </li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section whatsnew" id="whats-new" aria-labelledby="whatsnew-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker">What's new</p>
+            <h2 id="whatsnew-title">What changed, <em>newest first.</em></h2>
+          </div>
+          <p class="section-note">One block for each release of both builds. A new version gets one short line or two in plain words.</p>
+        </div>
+
+        <ol class="changelog">
+        <li class="change change-newest">
+          <div class="change-head">
+            <h3 class="change-title">Juno <em>1.1.5</em></h3>
+            <p class="change-date">20 December 2026</p>
+            <span class="change-tag"><span class="tag-dot" aria-hidden="true"></span>Newest</span>
+          </div>
+          <ul class="change-notes">
+            <li>Auto-hide timings can now be set from 5 seconds to 15 minutes.</li>
+            <li>The History button now works from every screen.</li>
+            <li>The whole app now sits docked to the top edge and slides in and out.</li>
+            <li>Updates now come from GitHub Releases.</li>
+          </ul>
+        </li>
+        <li class="change change-newest">
+          <div class="change-head">
+            <h3 class="change-title">Juno Tauri <em>0.1.4</em></h3>
+            <p class="change-date">20 December 2026</p>
+            <span class="change-tag"><span class="tag-dot" aria-hidden="true"></span>Newest</span>
+          </div>
+          <ul class="change-notes">
+            <li>Auto-hide timings can now be set from 5 seconds to 15 minutes.</li>
+            <li>The History button now works from every screen.</li>
+            <li>The whole app now sits docked to the top edge and slides in and out.</li>
+            <li>Updates now come from GitHub Releases.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno <em>1.1.4</em></h3>
+            <p class="change-date">20 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>Added a window opacity setting, from 60% to 100%, with a fully solid option.</li>
+            <li>Both Juno apps now share saved API keys on the same PC.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno Tauri <em>0.1.3</em></h3>
+            <p class="change-date">20 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>Added a window opacity setting, from 60% to 100%, with a fully solid option.</li>
+            <li>Shared saved API keys with the Juno app on the same PC.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno <em>1.1.3</em></h3>
+            <p class="change-date">19 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>Auto-hide timings can now be changed in Settings.</li>
+            <li>Moving between the full window, the bar, and the tray is now smooth.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno Tauri <em>0.1.2</em></h3>
+            <p class="change-date">19 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>Auto-hide timings can now be changed in Settings.</li>
+            <li>Moving between the full window, the bar, and the tray is now smooth in the Tauri preview.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno <em>1.1.2</em></h3>
+            <p class="change-date">19 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>The model picker now lists every free OpenRouter model and filters as you type.</li>
+            <li>OpenRouter rate limits on one free model now try other free models first.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno Tauri <em>0.1.1</em></h3>
+            <p class="change-date">19 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>First Juno Tauri preview build, with a Rust backend and the same chat, voice, and tools as Juno.</li>
+            <li>Includes the model picker and OpenRouter rate-limit fixes from Juno 1.1.2.</li>
+          </ul>
+        </li>
+        <li class="change">
+          <div class="change-head">
+            <h3 class="change-title">Juno <em>1.1.1</em></h3>
+            <p class="change-date">19 December 2026</p>
+          </div>
+          <ul class="change-notes">
+            <li>In-app updates now work from start to finish.</li>
+            <li>Added automatic update checks and an option to install updates automatically.</li>
+          </ul>
+        </li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer-inner">
+        <a class="brand" href="#top" aria-label="Juno, back to top">
+          <img src="assets/icon-128.png" width="28" height="28" alt="">
+          <span>Juno</span>
+        </a>
+        <p>Juno 1.1.5 and Juno Tauri 0.1.4 preview · Built by Filip for Windows 10 &amp; 11.</p>
+        <nav aria-label="Footer"><a href="#previous-versions">Previous versions</a><a href="#whats-new">What's new</a><a href="#top">Back to top ↑</a></nav>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
